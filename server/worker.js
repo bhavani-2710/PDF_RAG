@@ -22,14 +22,6 @@ const worker = new Worker(
     const loader = new PDFLoader(data.path);
     const docs = await loader.load();
 
-    // Split into chunks
-    const splitter = new RecursiveCharacterTextSplitter({
-      chunkSize: 1000,
-      chunkOverlap: 200,
-    });
-    const splitDocs = await splitter.splitDocuments(docs);
-    console.log("Split docs:", splitDocs.length);
-
     // Embeddings
     console.log("Creating embeddings model...");
     const embeddings = new OllamaEmbeddings({
@@ -37,28 +29,18 @@ const worker = new Worker(
       baseUrl: "http://127.0.0.1:11434",
     });
 
-    console.log("Testing embedding generation...");
-
-    const testEmbedding = await embeddings.embedQuery("Hello world");
-
-    console.log("Embedding generated!");
-    console.log("Vector size:", testEmbedding.length);
-
-    console.log("Connecting Qdrant...");
-
     // Qdrant
+    console.log("Connecting Qdrant...");
     const vectorStore = await QdrantVectorStore.fromExistingCollection(
       embeddings,
       {
-        // url: process.env.QDRANT_URL,
-        // apiKey: process.env.QDRANT_API_KEY,
         url: "http://localhost:6333",
         collectionName: "pdf-docs",
       },
     );
 
     // Store vectors
-    await vectorStore.addDocuments(splitDocs);
+    await vectorStore.addDocuments(docs);
     console.log(`All docs are added to vector store successfully!`);
   },
   {
