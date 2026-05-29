@@ -48,7 +48,7 @@ A full-stack Retrieval-Augmented Generation (RAG) application that allows users 
 ### 1. Clone Repository
 
 ```bash
-git clone [https://github.com/bhavani-2710/PDF-RAG.git](https://github.com/bhavani-2710/PDF-RAG.git)
+git clone https://github.com/bhavani-2710/PDF-RAG.git
 cd pdf-rag
 ```
 
